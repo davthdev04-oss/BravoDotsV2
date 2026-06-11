@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
-import { supabase } from './supabase/supabase.js'
+import { supabase } from './types/supabase/supabase.js'
+import Createcontest from './components/createcontest.js'
 
 export default function App() {
   const [data, setData] = useState([])
@@ -27,10 +28,12 @@ export default function App() {
   return (
     <>
       <h1>Contests</h1>
+      <Createcontest/>
 
       {data.map(contest => (
         <div key={contest.id}>
           <h2>{contest.title}</h2>
+          <img src={contest.image_url}/>
         </div>
       ))}
     </>
